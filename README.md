@@ -1,48 +1,87 @@
+<div align="center">
+
+<img src="src-tauri/icons/app-icon.png" alt="Lumen Player Icon" width="96" />
+
 # Lumen Player
 
-[![Latest Release](https://img.shields.io/github/v/release/mouant8/lumen-player?label=Release&color=38bdf8)](https://github.com/mouant8/lumen-player/releases/latest)
-[![Platform](https://img.shields.io/badge/Platform-Windows%20x64-0078D6)](https://github.com/mouant8/lumen-player/releases)
-[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20mouant8-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/mouant8)
+**A lightweight, distraction-free video player for Windows — powered by `libmpv` with hardware decoding, glassmorphic controls, and signed auto-updates.**
 
-A lightweight, minimalist, hardware-accelerated desktop video player for Windows powered by **`libmpv`**, **Tauri v2 (Rust)**, **React 19**, **TypeScript**, and **Tailwind CSS**.
+[![Latest Release](https://img.shields.io/github/v/release/mouant8/lumen-player?label=Download&color=38bdf8&style=for-the-badge)](https://github.com/mouant8/lumen-player/releases/latest)
+[![Platform](https://img.shields.io/badge/Windows-x64-0078D6?style=for-the-badge&logo=windows)](https://github.com/mouant8/lumen-player/releases)
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20mouant8-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/mouant8)
 
----
+[Download Latest Installer](https://github.com/mouant8/lumen-player/releases/latest) · [Report an Issue](https://github.com/mouant8/lumen-player/issues) · [Tip on Ko-fi](https://ko-fi.com/mouant8)
 
-## Features
-
-- **Native `libmpv` Engine (`hwdec=auto-safe`):** Embedded directly into the native Win32 window for smooth playback across `MP4`, `MKV`, `WebM`, `AVI`, `MOV`, `FLV`, `WMV`, `TS`, `M4V`, and more.
-- **Minimalist Frameless Dark UI:** Auto-hiding glassmorphic controls (2s inactivity fade), real-time frame scrubbing, speed selector (`0.5x – 2.0x`), audio/subtitle track switcher, and volume boost.
-- **Built-in Auto-Updater:** Checks **GitHub Releases** automatically (and on click via **Updates** in the title bar) with cryptographically signed one-click updates (`Update & Restart`).
-- **Developer Tip Support:** Direct Ko-fi link built into the app ([ko-fi.com/mouant8](https://ko-fi.com/mouant8)).
-- **Shortcuts:** `Space` (Play/Pause), `Left / Right` (Seek -5s / +5s), `Up / Down` (Volume), `M` (Mute), `F` or Double-click (Fullscreen), `Ctrl+O` (Open File), `Esc` (Exit Fullscreen).
+</div>
 
 ---
 
-## Download & Install (Windows x64)
+## Preview
 
-1. Download **`Lumen_<version>_x64-setup.exe`** (or `.msi`) from the [Latest Release](https://github.com/mouant8/lumen-player/releases/latest).
-2. Run the installer (`C:\Program Files (x86)\Lumen Player` by default).
-3. Future updates can be installed directly inside the app via **Updates → Update & Restart**.
+| Video Playback & Glassmorphic OSD | Minimalist Welcome Screen |
+| :---: | :---: |
+| ![Lumen Player Playback](docs/preview-player.png) | ![Lumen Player Home](docs/preview-home.png) |
+
+---
+
+## Why Lumen Player?
+
+- **Ultra-Light Native Footprint:** Built with **Tauri v2 (Rust)** + **React** + **Tailwind CSS**, keeping memory usage tiny while launching almost instantly.
+- **Hardware-Accelerated `libmpv` Engine:** Renders directly inside a native Win32 child window (`hwdec=auto-safe`) for smooth playback of high-bitrate 4K/HDR videos and multi-track audio/subtitles.
+- **Zero Bloat, Zero Telemetry:** No ads, no codecs to hunt down separately, no account required, and no tracking.
+- **Real-Time Scrubbing:** Drag the timeline indicator to preview frames smoothly in real time with hover timestamp tooltips.
+- **Signed In-App Auto-Updater:** Checks **GitHub Releases** automatically and installs signed updates (`Update & Restart`) inside the app.
+
+---
+
+## Supported Formats
+
+Plays virtually any video or audio format supported by **`libmpv` / FFmpeg**, including:
+
+- **Containers:** `.mp4`, `.mkv`, `.webm`, `.mov`, `.avi`, `.flv`, `.wmv`, `.m4v`, `.ts`, `.m2ts`, `.mpg`, `.mpeg`, `.ogv`, `.3gp`
+- **Audio & Subtitles:** Multi-track audio switching, embedded & external subtitles (`.srt`, `.ass`, `.vtt`), playback speed (`0.5x – 2.0x`), and volume control up to `130%`.
+
+---
+
+## Quick Download & Install (Windows x64)
+
+1. Download **`Lumen_<version>_x64-setup.exe`** (or `.msi`) from [**GitHub Releases**](https://github.com/mouant8/lumen-player/releases/latest).
+2. Run the installer (defaults to `C:\Program Files (x86)\Lumen Player`, includes Windows "Open with" video file associations).
+3. Whenever a new version ships, click **Updates → Update & Restart** in the top bar.
+
+---
+
+## Keyboard & Mouse Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| `Space` | Play / Pause |
+| `Left` / `Right` | Seek `-5s` / `+5s` |
+| `Up` / `Down` | Volume Up / Down |
+| `M` | Mute / Unmute |
+| `F` or Double-click | Toggle Fullscreen |
+| `Esc` | Close active menu / Exit Fullscreen |
+| `Ctrl + O` | Open video file (or drag & drop anywhere) |
 
 ---
 
 ## Build from Source
 
 ### Prerequisites
-- Windows 10 / 11 (x64)
-- Node.js (LTS) & npm
-- Rust & Cargo (`rustup`)
-- Visual Studio 2022 Build Tools (*Desktop development with C++*)
+- **Windows 10 / 11 (x64)**
+- **Node.js (LTS)** & `npm`
+- **Rust & Cargo** ([rustup.rs](https://rustup.rs/))
+- **Visual Studio 2022 Build Tools** (*Desktop development with C++*)
 
 ```powershell
-# Verify toolchain
+# 1. Verify toolchain prerequisites
 powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -VerifyOnly
 
-# Install npm dependencies, fetch libmpv-2.dll, and build installer
+# 2. Install npm packages, download libmpv-2.dll, and build release + installers
 powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -CreateShortcut
 ```
 
-Or run in development mode:
+Run in development mode:
 ```powershell
 npm run setup:mpv
 npm run tauri dev
@@ -52,5 +91,6 @@ npm run tauri dev
 
 ## Support the Project
 
-If Lumen Player saves you time, you can support ongoing development at:  
-**[https://ko-fi.com/mouant8](https://ko-fi.com/mouant8)**
+Lumen Player is free to use. If it makes watching or reviewing videos faster and cleaner for you, feel free to buy me a coffee!
+
+[![Buy Me a Coffee on Ko-fi](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ko--fi.com%2Fmouant8-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/mouant8)
