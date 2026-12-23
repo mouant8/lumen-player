@@ -1,0 +1,48 @@
+Lumen Player - Third-Party Software Notices
+Copyright (c) 2026 mouant8 - https://github.com/mouant8/lumen-player
+
+Lumen Player's own source code (Rust backend & React frontend) is licensed under
+the MIT License (see LICENSE). Binary distributions of Lumen Player bundle or link
+against the following third-party open-source components:
+
+================================================================================
+1. libmpv (libmpv-2.dll) — mpv / FFmpeg Windows Build
+================================================================================
+Bundled Component : libmpv-2.dll (unmodified binary)
+Bundled Version   : mpv v0.42.0-269-gafd386480
+SHA-256           : 0CDEA144D82472C0FA7B74E6184D30CBEA123D2BCAD9F4F8DEC9BDED4FCCB62A
+Source Build      : shinchiro/mpv-winbuild-cmake (Windows x86_64)
+                    https://github.com/shinchiro/mpv-winbuild-cmake/releases
+
+License Summary:
+  mpv core is licensed under GPLv2+ (with LGPLv2.1+ option). Because pre-built
+  shinchiro/mpv-winbuild-cmake binaries bundle GPL-enabled FFmpeg and codecs
+  (such as x264/x265), the redistributed libmpv-2.dll binary as a whole is
+  subject to the GNU General Public License v3 (see GPLv3_LICENSE.txt).
+
+Corresponding Source Code:
+  - mpv player source       : https://github.com/mpv-player/mpv
+  - FFmpeg upstream source  : https://github.com/FFmpeg/FFmpeg
+  - Windows build scripts   : https://github.com/shinchiro/mpv-winbuild-cmake
+
+Under GPLv3 Section 6, source code for the bundled libmpv-2.dll is available
+via the upstream repositories above, or on request via
+https://github.com/mouant8/lumen-player/issues for at least three years after
+distribution. You may also replace libmpv-2.dll with your own LGPL/GPL build.
+
+================================================================================
+2. Application Framework & UI Dependencies
+================================================================================
+- Tauri v2 (tauri, tauri-plugin-dialog, tauri-plugin-single-instance,
+  tauri-plugin-updater, tauri-plugin-process): MIT OR Apache-2.0
+  https://github.com/tauri-apps/tauri
+- React & ReactDOM: MIT License
+  https://github.com/facebook/react
+- Tailwind CSS: MIT License
+  https://github.com/tailwindlabs/tailwindcss
+- Lucide Icons (lucide-react): ISC License
+  https://github.com/lucide-icons/lucide
+- libloading (Rust FFI): ISC License
+  https://github.com/nagisa/rust_libloading
+- windows-sys: MIT OR Apache-2.0
+  https://github.com/microsoft/windows-rs

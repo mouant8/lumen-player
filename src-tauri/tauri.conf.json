@@ -50,7 +50,10 @@
       "icons/icon.ico"
     ],
     "resources": {
-      "binaries/libmpv-2.dll": "libmpv-2.dll"
+      "binaries/libmpv-2.dll": "libmpv-2.dll",
+      "../LICENSE": "LICENSE.txt",
+      "../THIRD_PARTY_NOTICES.txt": "THIRD_PARTY_NOTICES.txt",
+      "../GPLv3_LICENSE.txt": "GPLv3_LICENSE.txt"
     },
     "fileAssociations": [
       {

@@ -3,6 +3,7 @@ name = "lumen-player"
 version = "0.1.0"
 description = "Lightweight, minimalist Windows video player powered by libmpv"
 authors = ["mouant8"]
+license = "MIT"
 edition = "2021"
 
 [lib]

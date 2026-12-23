@@ -7,6 +7,7 @@
 **A lightweight, distraction-free video player for Windows — powered by `libmpv` with hardware decoding, glassmorphic controls, and signed auto-updates.**
 
 [![Latest Release](https://img.shields.io/github/v/release/mouant8/lumen-player?label=Download&color=38bdf8&style=for-the-badge)](https://github.com/mouant8/lumen-player/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](LICENSE)
 [![Platform](https://img.shields.io/badge/Windows-x64-0078D6?style=for-the-badge&logo=windows)](https://github.com/mouant8/lumen-player/releases)
 [![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20mouant8-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/mouant8)
 
@@ -86,6 +87,13 @@ Run in development mode:
 npm run setup:mpv
 npm run tauri dev
 ```
+
+---
+
+## License & Third-Party Notices
+
+- Lumen Player source code is licensed under the **MIT License** ([LICENSE](LICENSE)).
+- Bundled **`libmpv-2.dll`** (`mpv` / `FFmpeg` build from [`shinchiro/mpv-winbuild-cmake`](https://github.com/shinchiro/mpv-winbuild-cmake)) is redistributed unmodified under **GPLv3 / LGPL** — see [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) and [GPLv3_LICENSE.txt](GPLv3_LICENSE.txt).
 
 ---
 
