@@ -1,0 +1,58 @@
+{
+  "id": "lumen-player",
+  "name": "Lumen Player",
+  "version": "0.1.0",
+  "description": "Lightweight, modern, minimalist desktop video player for Windows powered by libmpv, Tauri v2 (Rust), React 19, TypeScript, and Tailwind CSS with hardware decoding, frameless dark UI, auto-hiding glassmorphic OSD, real-time scrub preview, and custom NSIS/MSI installer.",
+  "category": "media",
+  "platforms": [
+    "windows"
+  ],
+  "stack": [
+    "Tauri v2",
+    "Rust",
+    "libmpv (libmpv-2.dll)",
+    "React 19",
+    "TypeScript",
+    "Tailwind CSS v4",
+    "Vite"
+  ],
+  "prerequisites": [
+    "windows-x64",
+    "node",
+    "npm",
+    "rust-cargo",
+    "vs-cpp-build-tools-2022",
+    "internet-for-first-setup"
+  ],
+  "entryPoints": {
+    "setupScript": "setup.ps1",
+    "mpvSetupScript": "scripts/setup-libmpv.ps1",
+    "devCommand": "npm run tauri dev",
+    "buildCommand": "npm run tauri build",
+    "binary": "src-tauri/target/release/lumen-player.exe",
+    "docs": "README.md"
+  },
+  "secrets": [],
+  "localOnlyFiles": [
+    ".env",
+    "node_modules",
+    "dist",
+    "dist-ssr",
+    "*.local",
+    "src-tauri/target",
+    "src-tauri/gen",
+    "src-tauri/binaries/*.dll"
+  ],
+  "installation": {
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File setup.ps1",
+    "verificationCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File setup.ps1 -VerifyOnly",
+    "installerTargets": [
+      "nsis",
+      "msi"
+    ],
+    "defaultInstallDir": "C:\\Program Files (x86)\\Lumen Player",
+    "gitRequired": false,
+    "approximateDependenciesGB": 2.0
+  },
+  "teamShareable": true
+}

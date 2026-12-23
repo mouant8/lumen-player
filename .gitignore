@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-ssr/
+.env
+*.local
+*.key
+*.sig
+
+# Tauri / Rust build artifacts
+src-tauri/target/
+src-tauri/gen/
+
+# Downloaded native DLL (re-fetched via setup.ps1 or npm run setup:mpv)
+src-tauri/binaries/*.dll
+!src-tauri/binaries/.gitkeep
